@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payslip</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Controls -->
+<div class="controls">
+
+    <select id="companySelect">
+        <option value="">Select Company</option>
+    </select>
+
+    <select id="employeeSelect">
+        <option value="">Select Employee</option>
+    </select>
+
+    <button id="downloadPDF">
+        Download PDF
+    </button>
+
+</div>
+
+<!-- Payslip -->
+<div class="payslip">
+
+    <!-- Header -->
+    <div class="header">
+
+        <div class="company">
+            <h3 id="companyName"></h3>
+            <p id="companyAddress"></p>
+            <p><strong>NUIT:</strong> <span id="companyNuit"></span></p>
+        </div>
+
+        <div class="date-box">
+            <strong>Data de</strong><br>
+            <span id="payDate"></span>
+            <h4 id="payMonth"></h4>
+        </div>
+
+    </div>
+
+    <!-- Employee Information -->
+    <div class="employee-grid">
+
+        <div class="employee">
+
+            <table>
+
+                <tr>
+                    <td><strong>N. da Ficha</strong></td>
+                    <td id="empNumber"></td>
+                </tr>
+
+                <tr>
+                    <td><strong>Nome</strong></td>
+                    <td id="empName"></td>
+                </tr>
+
+                <tr>
+                    <td><strong>NUIT</strong></td>
+                    <td id="empNuit"></td>
+                </tr>
+
+                <tr>
+                    <td><strong>Cargo</strong></td>
+                    <td id="empPosition"></td>
+                </tr>
+
+            </table>
+
+        </div>
+
+        <div class="details">
+
+            <table>
+
+                <tr>
+                    <td>N. horas extras 50%</td>
+                    <td id="ot50Hours"></td>
+                </tr>
+
+                <tr>
+                    <td>N. horas extras 100%</td>
+                    <td id="ot100Hours"></td>
+                </tr>
+
+                <tr>
+                    <td>Data de Admissão</td>
+                    <td id="hireDate"></td>
+                </tr>
+
+                <tr>
+                    <td>Dias de Trabalho</td>
+                    <td id="daysWorked"></td>
+                </tr>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    <!-- Salary -->
+    <div class="salary-section">
+
+        <!-- Earnings -->
+        <div class="earnings">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th colspan="2">REMUNERAÇÕES</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr>
+                        <td>Salário Base</td>
+                        <td id="salaryBase"></td>
+                    </tr>
+
+                    <tr>
+                        <td>Subsídio de Transporte</td>
+                        <td id="transport"></td>
+                    </tr>
+
+                    <tr>
+                        <td>Total de Bónus</td>
+                        <td id="bonusTotal"></td>
+                    </tr>
+
+                    <tr>
+                        <td>Outros Bónus</td>
+                        <td id="otherBonus"></td>
+                    </tr>
+
+                    <tr>
+                        <td>Subsídio de Alimentação</td>
+                        <td id="food"></td>
+                    </tr>
+
+                    <tr>
+                        <td>Bónus de Produção</td>
+                        <td id="production"></td>
+                    </tr>
+
+                    <tr>
+                        <td>Bónus de Segurança</td>
+                        <td id="security"></td>
+                    </tr>
+
+                    <tr>
+                        <td>Bónus de Assiduidade</td>
+                        <td id="attendance"></td>
+                    </tr>
+
+                    <tr>
+                        <td>Horas Extras 50%</td>
+                        <td id="ot50"></td>
+                    </tr>
+
+                    <tr>
+                        <td>Diferença de h.extra</td>
+                        <td id="extraDiff"></td>
+                    </tr>
+
+                    <tr>
+                        <td>Horas Extras 100%</td>
+                        <td id="ot100"></td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <!-- Deductions -->
+        <div class="deductions">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th colspan="2">DESCONTOS</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr>
+                        <td>Auxiliar</td>
+                        <td id="auxiliary"></td>
+                    </tr>
+
+                    <tr>
+                        <td>Faltas</td>
+                        <td id="absence"></td>
+                    </tr>
+
+                    <tr>
+                        <td>INSS</td>
+                        <td id="inss"></td>
+                    </tr>
+
+                    <tr>
+                        <td>IRPS</td>
+                        <td id="irps"></td>
+                    </tr>
+
+                    <tr>
+                        <td>Outros</td>
+                        <td id="otherDeduction"></td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    <!-- Totals -->
+    <div class="totals">
+
+        <div>
+            <strong>TOTAL DE REMUNERAÇÃO</strong>
+            <span id="totalEarnings"></span>
+        </div>
+
+        <div>
+            <strong>TOTAL DE DESCONTOS</strong>
+            <span id="totalDeductions"></span>
+        </div>
+
+    </div>
+
+    <!-- Net Salary -->
+    <div class="net">
+        <strong>SALÁRIO LÍQUIDO</strong>
+        <span id="netSalary"></span>
+    </div>
+
+    <!-- Footer -->
+    <div class="note">
+        Certifico que recebi da
+        <span id="footerCompany">
+            IRC Minerals and Metals, Lda.
+        </span>
+        os meus valores inteiros nesta folha de pagamento, por tanto não tenho nenhuma queixa posterior a formular.
+    </div>
+
+    <!-- Signatures -->
+    <div class="signature">
+
+        <div>
+            ___________________________<br>
+            Recursos Humanos
+        </div>
+
+        <div>
+            ___________________________<br>
+            O Trabalhador
+        </div>
+
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
